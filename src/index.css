@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #2A6FDB;
+  --accent-bg: rgba(42, 111, 219, 0.1);
+  --accent-dark: #1A50A8;
+  --blue: #4A8FC4;
+  --blue-bg: rgba(74, 143, 196, 0.1);
+  --blue-dark: #2A6090;
+  --amber: #C07820;
+  --amber-bg: rgba(192, 120, 32, 0.1);
+  --bg: #EEF1F5;
+  --surface: #F6F8FB;
+  --surface-2: #E8ECF2;
+  --border: rgba(10, 30, 60, 0.08);
+  --border-md: rgba(10, 30, 60, 0.13);
+  --border-strong: rgba(10, 30, 60, 0.2);
+  --text: #0A1828;
+  --text-2: #4A5668;
+  --text-3: #8A96A8;
+  --native-green: #1A7A5E;
+  --native-green-bg: rgba(26, 122, 94, 0.1);
+  --pkg-purple: #6B4FBF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Chip states */
+.chip-sel {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+.chip-native {
+  border-color: var(--native-green) !important;
+  background: var(--native-green-bg) !important;
+  color: var(--native-green) !important;
+}
+.chip-incl {
+  border-color: var(--pkg-purple) !important;
+  background: var(--pkg-purple) !important;
+  color: #fff !important;
+}
+.chip-dis {
+  opacity: 0.25 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+/* Responsive layout */
+.konfig-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  align-items: start;
+}
+.konfig-right {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.konfig-mob-sheet {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .konfig-layout {
+    grid-template-columns: 1fr;
+  }
+  .konfig-right {
+    display: none;
+  }
+  .konfig-mob-sheet {
+    display: block;
+  }
+  .engine-grid-responsive {
+    grid-template-columns: 1fr !important;
+  }
+  .uph-grid-responsive {
+    grid-template-columns: 1fr !important;
+  }
+}

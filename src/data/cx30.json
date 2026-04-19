@@ -1,0 +1,135 @@
+{
+  "model": "CX-30",
+  "year": 2027,
+  "versions": ["prime", "centre", "homura", "makoto", "exclusive", "homura_plus", "takumi"],
+  "versionNames": {
+    "prime":      "Prime-Line",
+    "centre":     "Centre-Line",
+    "homura":     "Homura",
+    "makoto":     "Makoto",
+    "exclusive":  "Exclusive-Line",
+    "homura_plus":"Homura Plus",
+    "takumi":     "Takumi"
+  },
+  "prices": {
+    "x186_6mt_fwd": { "prime": 124400, "centre": 137400, "homura": 139400, "makoto": 143400, "exclusive": 150400, "homura_plus": 156400, "takumi": 160400 },
+    "x186_6mt_awd": { "prime": null,   "centre": 147400, "homura": 149400, "makoto": 153400, "exclusive": 160400, "homura_plus": 166400, "takumi": 170400 },
+    "x186_6at_fwd": { "prime": null,   "centre": 145400, "homura": 147400, "makoto": 151400, "exclusive": 158400, "homura_plus": 164400, "takumi": 168400 },
+    "x186_6at_awd": { "prime": null,   "centre": 155400, "homura": 157400, "makoto": 161400, "exclusive": 168400, "homura_plus": 174400, "takumi": 178400 },
+    "g140_6mt_fwd": { "prime": 120400, "centre": 133400, "homura": 135400, "makoto": 139400, "exclusive": 146400, "homura_plus": 152400, "takumi": 156400 },
+    "g140_6at_fwd": { "prime": 128400, "centre": 141400, "homura": 143400, "makoto": 147400, "exclusive": 154400, "homura_plus": 160400, "takumi": 164400 }
+  },
+  "engines": [
+    { "id": "x186_6mt_fwd", "label": "186 KM MT FWD", "name": "2.0 e-SKYACTIV X 186 KM · 6MT · FWD", "tag": "Benzyna · MHD · przód · manualna", "type": "mhev" },
+    { "id": "x186_6mt_awd", "label": "186 KM MT AWD", "name": "2.0 e-SKYACTIV X 186 KM · 6MT · AWD", "tag": "Benzyna · MHD · 4×4 · manualna",   "type": "mhev" },
+    { "id": "x186_6at_fwd", "label": "186 KM AT FWD", "name": "2.0 e-SKYACTIV X 186 KM · 6AT · FWD", "tag": "Benzyna · MHD · przód · automat",   "type": "mhev" },
+    { "id": "x186_6at_awd", "label": "186 KM AT AWD", "name": "2.0 e-SKYACTIV X 186 KM · 6AT · AWD", "tag": "Benzyna · MHD · 4×4 · automat",     "type": "mhev" },
+    { "id": "g140_6mt_fwd", "label": "140 KM MT FWD", "name": "2.5 e-SKYACTIV G 140 KM · 6MT · FWD", "tag": "Benzyna · MHD · przód · manualna", "type": "mhev" },
+    { "id": "g140_6at_fwd", "label": "140 KM AT FWD", "name": "2.5 e-SKYACTIV G 140 KM · 6AT · FWD", "tag": "Benzyna · MHD · przód · automat",   "type": "mhev" }
+  ],
+  "native": {
+    "prime": [],
+    "centre": [
+      "rain_sensor","park_front","auto_ac","heated_wipers","heated_steering","heated_seats",
+      "smart_keyless","electrochrome_mirror","qi_charger"
+    ],
+    "homura": [
+      "rain_sensor","park_front","auto_ac","heated_wipers","heated_steering","heated_seats",
+      "smart_keyless","electrochrome_mirror","qi_charger",
+      "electric_trunk","tinted_rear"
+    ],
+    "makoto": [
+      "rain_sensor","park_front","auto_ac","heated_wipers","heated_steering","heated_seats",
+      "smart_keyless","electrochrome_mirror","qi_charger",
+      "cam360","electric_trunk","tinted_rear","bose"
+    ],
+    "exclusive": [
+      "rain_sensor","park_front","scbs_r","fcta_aeb","cts",
+      "auto_ac","heated_wipers","heated_steering","heated_seats",
+      "smart_keyless","electrochrome_mirror","qi_charger",
+      "cam360","see_through","passenger_height_adj","paddle_shifters","frameless_mirror","ext_mirror_chrome",
+      "electric_trunk","tinted_rear","matrix_led","roof_rails_silver","bose"
+    ],
+    "homura_plus": [
+      "rain_sensor","park_front","auto_ac","heated_wipers","heated_steering","heated_seats",
+      "smart_keyless","electrochrome_mirror","qi_charger",
+      "electric_trunk","tinted_rear",
+      "ventilated_seats","driver_seat_memory","lumbar_support",
+      "cam360","see_through","passenger_height_adj","matrix_led","roof_rails_black","bose"
+    ],
+    "takumi": [
+      "rain_sensor","park_front","scbs_r","fcta_aeb","cts",
+      "auto_ac","heated_wipers","heated_steering","heated_seats",
+      "smart_keyless","electrochrome_mirror","qi_charger",
+      "ventilated_seats","driver_seat_memory","lumbar_support",
+      "cam360","see_through","passenger_height_adj","paddle_shifters","frameless_mirror","ext_mirror_chrome",
+      "electric_trunk","tinted_rear","matrix_led","roof_rails_silver","bose"
+    ]
+  },
+  "packages": {
+    "design": {
+      "cost": 6000,
+      "label": "Pakiet Design",
+      "availableIn": ["centre"],
+      "unlocks": ["passenger_height_adj","paddle_shifters","frameless_mirror","electric_trunk","matrix_led","tinted_rear"]
+    },
+    "sunroof": {
+      "cost": 3500,
+      "label": "Szyberdach",
+      "availableIn": ["exclusive","homura_plus","takumi"],
+      "unlocks": ["sunroof"]
+    }
+  },
+  "upholstery": [
+    { "id": "mat_dark_gray",  "label": "Materiałowa Dark Gray",                    "note": "Prime-Line / Centre / Exclusive",  "versionsAvailable": ["prime","centre","exclusive"],   "swatchHex": "#3C3C3C", "swatchBorderHex": "#888", "pkgNeeded": null },
+    { "id": "mat_black_red",  "label": "Materiałowa czarna (czerwone przeszycia)", "note": "Homura",                           "versionsAvailable": ["homura"],                       "swatchHex": "#1A1A1A", "pkgNeeded": null },
+    { "id": "mat_gray_synt",  "label": "Materiałowo-syntetyczna szara/biała",      "note": "Makoto",                           "versionsAvailable": ["makoto"],                       "swatchHex": "#888880", "swatchBorderHex": "#aaa", "pkgNeeded": null },
+    { "id": "leather_black",  "label": "Skórzana (czarna)",                        "note": "Homura Plus / Takumi",             "versionsAvailable": ["homura_plus","takumi"],         "swatchHex": "#111111", "pkgNeeded": null }
+  ],
+  "features": [
+    { "id": "scbs_r",             "label": "System wspomagający hamowanie podczas cofania (SCBS-R)",          "group": "Bezpieczeństwo", "ver": "Excl / Takumi" },
+    { "id": "fcta_aeb",           "label": "FCTA z funkcją awaryjnego hamowania (AEB)",                       "group": "Bezpieczeństwo", "ver": "Excl / Takumi" },
+    { "id": "cts",                "label": "Asystent jazdy CTS",                                             "group": "Bezpieczeństwo", "ver": "Excl / Takumi" },
+    { "id": "rain_sensor",        "label": "Czujnik deszczu (automatyczne wycieraczki)",                     "group": "Bezpieczeństwo", "ver": "Centre+" },
+    { "id": "park_front",         "label": "Czujniki parkowania przednie",                                   "group": "Bezpieczeństwo", "ver": "Centre+" },
+    { "id": "cam360",             "label": "System kamer 360° z dynamicznymi liniami",                       "group": "Bezpieczeństwo", "ver": "Makoto / Excl / H+ / Takumi" },
+    { "id": "see_through",        "label": "Funkcja See-Through View",                                       "group": "Bezpieczeństwo", "ver": "Excl / H+ / Takumi" },
+    { "id": "auto_ac",            "label": "Klimatyzacja automatyczna dwustrefowa",                          "group": "Komfort i wygoda", "ver": "Centre+" },
+    { "id": "heated_wipers",      "label": "Podgrzewanie wycieraczek przedniej szyby",                      "group": "Komfort i wygoda", "ver": "Centre+" },
+    { "id": "heated_steering",    "label": "Podgrzewana kierownica",                                         "group": "Komfort i wygoda", "ver": "Centre+" },
+    { "id": "heated_seats",       "label": "Podgrzewane fotele przednie",                                    "group": "Komfort i wygoda", "ver": "Centre+" },
+    { "id": "ventilated_seats",   "label": "Wentylowane fotele przednie",                                    "group": "Komfort i wygoda", "ver": "H+ / Takumi" },
+    { "id": "driver_seat_memory", "label": "Elektryczny fotel kierowcy z pamięcią ustawień",                 "group": "Komfort i wygoda", "ver": "H+ / Takumi" },
+    { "id": "lumbar_support",     "label": "Regulacja odcinka lędźwiowego fotela kierowcy",                  "group": "Komfort i wygoda", "ver": "H+ / Takumi" },
+    { "id": "passenger_height_adj","label":"Fotel pasażera z regulacją wysokości",                           "group": "Komfort i wygoda", "ver": "Design/Centre · Excl+ / H+" },
+    { "id": "smart_keyless",      "label": "Zaawansowany system bezkluczykowy (Smart Keyless)",              "group": "Komfort i wygoda", "ver": "Centre+" },
+    { "id": "paddle_shifters",    "label": "Łopatki zmiany biegów (skrzynia automatyczna)",                  "group": "Komfort i wygoda", "ver": "Design/Centre · Excl / Takumi" },
+    { "id": "electrochrome_mirror","label":"Elektrochromatyczne lusterko wsteczne",                          "group": "Komfort i wygoda", "ver": "Centre+" },
+    { "id": "frameless_mirror",   "label": "Bezramkowe lusterko wsteczne elektrochromatyczne",               "group": "Komfort i wygoda", "ver": "Design/Centre · Excl / Takumi" },
+    { "id": "electric_trunk",     "label": "Elektryczna regulacja pokrywy bagażnika",                        "group": "Komfort i wygoda", "ver": "Design/Centre · Homura+" },
+    { "id": "qi_charger",         "label": "Ładowarka bezprzewodowa QI",                                     "group": "Komfort i wygoda", "ver": "Centre+" },
+    { "id": "bose",               "label": "System nagłośnieniowy BOSE (12 głośników)",                      "group": "Komfort i wygoda", "ver": "Makoto / Excl / H+ / Takumi" },
+    { "id": "matrix_led",         "label": "Przednie matrycowe reflektory LED (ALH)",                        "group": "Wygląd zewnętrzny", "ver": "Design/Centre · Excl / H+ / Takumi" },
+    { "id": "tinted_rear",        "label": "Przyciemniane tylne szyby",                                      "group": "Wygląd zewnętrzny", "ver": "Design/Centre · Homura+" },
+    { "id": "ext_mirror_chrome",  "label": "Elektrochromatyczne lusterko boczne (kierowcy)",                 "group": "Wygląd zewnętrzny", "ver": "Excl / Takumi" },
+    { "id": "roof_rails_silver",  "label": "Relingi dachowe Silver",                                         "group": "Wygląd zewnętrzny", "ver": "Excl / Takumi" },
+    { "id": "roof_rails_black",   "label": "Relingi dachowe Black",                                          "group": "Wygląd zewnętrzny", "ver": "H+" },
+    { "id": "sunroof",            "label": "Szyberdach",                                                     "group": "Wygląd zewnętrzny", "ver": "Excl / H+ / Takumi · Pkt Szyberdach" }
+  ],
+  "featureGroups": [
+    { "label": "Bezpieczeństwo i wspomaganie jazdy", "featureIds": ["scbs_r","fcta_aeb","cts","rain_sensor","park_front","cam360","see_through"] },
+    { "label": "Komfort i wygoda",                    "featureIds": ["auto_ac","heated_wipers","heated_steering","heated_seats","ventilated_seats","driver_seat_memory","lumbar_support","passenger_height_adj","smart_keyless","paddle_shifters","electrochrome_mirror","frameless_mirror","electric_trunk","qi_charger","bose"] },
+    { "label": "Wygląd zewnętrzny i multimedia",      "featureIds": ["matrix_led","tinted_rear","ext_mirror_chrome","roof_rails_silver","roof_rails_black","sunroof"] }
+  ],
+  "colors": [
+    { "id": "arctic",     "name": "Arctic White",    "price": 0,    "metallic": false, "hex": "#E8E6E0", "borderHex": "#bbb", "gradient": "radial-gradient(circle at 35% 30%, #FFFFFF 0%, #D8D6D0 55%, #B8B6B0 100%)" },
+    { "id": "polymetal",  "name": "Polymetal Gray",  "price": 2800, "metallic": true,  "hex": "#6E7172", "gradient": "radial-gradient(ellipse at 30% 25%, #A8AAAB 0%, #6E7172 40%, #4A4D4E 75%, #383B3C 100%)", "shine": "rgba(200,205,207,0.55)" },
+    { "id": "platinum",   "name": "Platinum Quartz", "price": 2800, "metallic": true,  "hex": "#C0B49A", "gradient": "radial-gradient(ellipse at 30% 25%, #DDD5C0 0%, #C0B49A 40%, #A0957A 75%, #907060 100%)", "shine": "rgba(240,230,210,0.6)" },
+    { "id": "snowflake",  "name": "Snowflake White", "price": 2800, "metallic": true,  "hex": "#DCDDE0", "gradient": "radial-gradient(ellipse at 30% 25%, #F0F1F4 0%, #DCDDE0 40%, #C0C2C8 75%, #B0B2B8 100%)", "shine": "rgba(255,255,255,0.7)" },
+    { "id": "deepblue",   "name": "Deep Crystal Blue","price": 2800,"metallic": true,  "hex": "#1A3060", "gradient": "radial-gradient(ellipse at 30% 25%, #2A4888 0%, #1A3060 40%, #0E1E40 75%, #080F28 100%)", "shine": "rgba(60,110,210,0.5)" },
+    { "id": "jetblack",   "name": "Jet Black",        "price": 2800, "metallic": false, "hex": "#111111", "gradient": "radial-gradient(circle at 30% 25%, #3A3A3A 0%, #111111 50%, #050505 100%)", "shine": "rgba(255,255,255,0.18)" },
+    { "id": "aerogrey",   "name": "Aero Grey",        "price": 2800, "metallic": true,  "hex": "#8A8D8F", "gradient": "radial-gradient(ellipse at 30% 25%, #BCBFC1 0%, #8A8D8F 40%, #6A6D6F 75%, #525557 100%)", "shine": "rgba(210,215,217,0.5)" },
+    { "id": "machine",    "name": "Machine Gray",     "price": 3500, "metallic": true,  "hex": "#484848", "gradient": "radial-gradient(ellipse at 30% 25%, #6E6E6E 0%, #484848 40%, #303030 75%, #202020 100%)", "shine": "rgba(180,180,180,0.45)" },
+    { "id": "soulred",    "name": "Soul Red Crystal", "price": 4100, "metallic": true,  "hex": "#8B1A1A", "gradient": "radial-gradient(ellipse at 30% 25%, #C83030 0%, #8B1A1A 40%, #5C0D0D 75%, #400808 100%)", "shine": "rgba(255,120,100,0.5)" }
+  ]
+}

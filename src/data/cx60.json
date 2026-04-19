@@ -1,0 +1,105 @@
+{
+  "model": "CX-60",
+  "year": 2026,
+  "versions": ["prime", "exclusive", "homura", "takumi", "homura_plus", "takumi_plus"],
+  "versionNames": {
+    "prime": "Prime-Line",
+    "exclusive": "Exclusive-Line",
+    "homura": "Homura",
+    "takumi": "Takumi",
+    "homura_plus": "Homura Plus",
+    "takumi_plus": "Takumi Plus"
+  },
+  "prices": {
+    "d200": { "prime": 226700, "exclusive": 236700, "homura": 264700, "takumi": 271700, "homura_plus": null, "takumi_plus": null },
+    "d254": { "prime": null,   "exclusive": 256700, "homura": 284700, "takumi": 291700, "homura_plus": 301700, "takumi_plus": 308700 },
+    "phev": { "prime": 243700, "exclusive": 253700, "homura": 281700, "takumi": 288700, "homura_plus": 298700, "takumi_plus": 305700 }
+  },
+  "engines": [
+    { "id": "d200", "label": "200 KM", "name": "3.3 diesel · RWD", "tag": "Diesel · MHD · tylny", "type": "diesel" },
+    { "id": "d254", "label": "254 KM", "name": "3.3 diesel · AWD", "tag": "Diesel · MHD · 4×4",  "type": "diesel" },
+    { "id": "phev", "label": "327 KM", "name": "2.5 PHEV · AWD",   "tag": "PHEV · 63km EV · 4×4", "type": "phev" }
+  ],
+  "native": {
+    "prime":       ["spryskiwacze"],
+    "exclusive":   ["hbc","fcta","smart_keyless","hud","heated_wheel","heated_seats","kodo_light","park_sensors_front","trailer_cam","wiper_heat","rear_vents","seat8dir","eco_door_panels","floor_light_1","lit_glovebox"],
+    "homura":      ["hbc","fcta","smart_keyless","hud","heated_wheel","heated_seats","kodo_light","park_sensors_front","trailer_cam","wiper_heat","rear_vents","seat8dir","eco_door_panels","floor_light_1","lit_glovebox","matrix_led","mrcc","cts","dea","scbs_r","trailer","auto_mirror","vent_seats","rear_heat","elec_seats","face_recog","mirror_mem","electric_col","ambient","sys_person","painted_bumpers"],
+    "takumi":      ["hbc","fcta","smart_keyless","hud","heated_wheel","heated_seats","kodo_light","park_sensors_front","trailer_cam","wiper_heat","rear_vents","seat8dir","eco_door_panels","floor_light_1","lit_glovebox","matrix_led","mrcc","cts","dea","scbs_r","trailer","auto_mirror","vent_seats","rear_heat","elec_seats","face_recog","mirror_mem","electric_col","ambient","sys_person","painted_bumpers","floor_light_2","chrome_strips","wsiadanie"],
+    "homura_plus": ["hbc","fcta","smart_keyless","hud","heated_wheel","heated_seats","kodo_light","matrix_led","mrcc","cts","dea","scbs_r","trailer","auto_mirror","vent_seats","rear_heat","elec_seats","face_recog","mirror_mem","electric_col","ambient","sys_person","painted_bumpers","floor_light_2","cam360","przyciemniane","ambient_light","power_trunk","gniazdo1500","wireless","bose","wsiadanie","panorama"],
+    "takumi_plus": ["hbc","fcta","smart_keyless","hud","heated_wheel","heated_seats","kodo_light","matrix_led","mrcc","cts","dea","scbs_r","trailer","auto_mirror","vent_seats","rear_heat","elec_seats","face_recog","mirror_mem","electric_col","ambient","sys_person","painted_bumpers","floor_light_2","chrome_strips","wsiadanie","cam360","przyciemniane","ambient_light","power_trunk","gniazdo1500","wireless","bose","panorama"]
+  },
+  "packages": {
+    "comfort":  { "cost": 13500, "label": "Pakiet Comfort",             "availableIn": ["exclusive"],                    "unlocks": ["vent_seats","rear_heat","elec_seats","face_recog","mirror_mem","floor_light_2"] },
+    "driver":   { "cost": 7900,  "label": "Pakiet Driver Assistance",   "availableIn": ["exclusive"],                    "unlocks": ["matrix_led","mrcc","cts","dea","scbs_r","trailer","auto_mirror"] },
+    "conv":     { "cost": 12900, "label": "Pakiet Convenience & Sound", "availableIn": ["exclusive","homura","takumi"],   "unlocks": ["cam360","przyciemniane","ambient_light","power_trunk","gniazdo1500","wireless","bose"] },
+    "panorama": { "cost": 5900,  "label": "Dach panoramiczny",          "availableIn": ["homura","takumi"],               "unlocks": ["panorama"] }
+  },
+  "upholstery": [
+    { "id": "mat",         "label": "Materiałowa Premium",   "note": "Prime-Line / Exclusive",      "versionsAvailable": ["prime","exclusive"],       "swatchHex": "#B8B2A4", "swatchBorderHex": "#999", "pkgNeeded": null },
+    { "id": "leather",     "label": "Skóra czarna",           "note": "Exclusive + Pkt Comfort",     "versionsAvailable": ["exclusive"],               "swatchHex": "#2A2A2A", "pkgNeeded": "comfort" },
+    { "id": "nappa_black", "label": "Nappa czarna",           "note": "Homura / Homura Plus",        "versionsAvailable": ["homura","homura_plus"],    "swatchHex": "#1A1A1A", "pkgNeeded": null },
+    { "id": "nappa_tan",   "label": "Nappa brązowa Tan",      "note": "Homura / Homura Plus (0 zł)", "versionsAvailable": ["homura","homura_plus"],    "swatchHex": "#8B6B45", "pkgNeeded": null },
+    { "id": "nappa_white", "label": "Nappa biała",            "note": "Takumi / Takumi Plus",        "versionsAvailable": ["takumi","takumi_plus"],    "swatchHex": "#EEEBE5", "swatchBorderHex": "#ccc", "pkgNeeded": null }
+  ],
+  "features": [
+    { "id": "matrix_led",         "label": "Przednie matrycowe reflektory diodowe (LED)",                  "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Homura / Pkt DA" },
+    { "id": "mrcc",               "label": "Adaptacyjny układ utrzymywania stałej prędkości (MRCC)",        "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Homura / Pkt DA" },
+    { "id": "cts",                "label": "System wspierający poruszanie się w gęstym ruchu (CTS)",        "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Homura / Pkt DA" },
+    { "id": "dea",                "label": "System wspomagający bezpieczne zatrzymanie awaryjne (DEA)",     "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Homura / Pkt DA" },
+    { "id": "scbs_r",             "label": "System wspomagający hamowanie podczas cofania (SCBS-R)",        "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Homura / Pkt DA" },
+    { "id": "trailer",            "label": "System wspomagający jazdę z przyczepą",                        "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Homura / Pkt DA" },
+    { "id": "auto_mirror",        "label": "Lusterko wewnętrzne i zewnętrzne kierowcy samościemniające",   "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Homura / Pkt DA" },
+    { "id": "fcta",               "label": "System monitorujący ruch poprzeczny przed pojazdem (FCTA/FCTB)","group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Excl." },
+    { "id": "hbc",                "label": "Automatyczne włączanie świateł drogowych (HBC)",                "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Excl." },
+    { "id": "park_sensors_front", "label": "Czujniki parkowania (przód)",                                   "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Excl." },
+    { "id": "trailer_cam",        "label": "Widok kamery ułatwiający podpięcie przyczepy",                  "group": "Bezpieczeństwo i wspomaganie jazdy", "ver": "Excl." },
+    { "id": "hud",                "label": "Wyświetlacz projekcyjny head-up na przedniej szybie",           "group": "Komfort i wygoda", "ver": "Excl." },
+    { "id": "smart_keyless",      "label": "Smart Keyless",                                                 "group": "Komfort i wygoda", "ver": "Excl." },
+    { "id": "seat8dir",           "label": "Fotel kierowcy regulowany w 8 kierunkach",                      "group": "Komfort i wygoda", "ver": "Excl." },
+    { "id": "rear_vents",         "label": "Nawiewy dla II rzędu siedzeń",                                  "group": "Komfort i wygoda", "ver": "Excl." },
+    { "id": "heated_wheel",       "label": "Podgrzewana kierownica",                                        "group": "Komfort i wygoda", "ver": "Excl." },
+    { "id": "heated_seats",       "label": "Podgrzewane fotele w I rzędzie",                                "group": "Komfort i wygoda", "ver": "Excl." },
+    { "id": "wiper_heat",         "label": "Podgrzewanie pozycji wycieraczki",                              "group": "Komfort i wygoda", "ver": "Excl." },
+    { "id": "vent_seats",         "label": "Fotele przednie wentylowane",                                   "group": "Komfort i wygoda", "ver": "Homura / Pkt Cmf" },
+    { "id": "rear_heat",          "label": "Fotele w II rzędzie podgrzewane",                               "group": "Komfort i wygoda", "ver": "Homura / Pkt Cmf" },
+    { "id": "elec_seats",         "label": "Elektryczna regulacja fotela kierowcy i pasażera (10-kier.)",   "group": "Komfort i wygoda", "ver": "Homura / Pkt Cmf" },
+    { "id": "face_recog",         "label": "System rozpoznawania twarzy z funkcją pamięci ustawień",        "group": "Komfort i wygoda", "ver": "Homura / Pkt Cmf" },
+    { "id": "mirror_mem",         "label": "Lusterka zewnętrzne z pamięcią ustawień",                       "group": "Komfort i wygoda", "ver": "Homura / Pkt Cmf" },
+    { "id": "floor_light_2",      "label": "Oświetlenie podłogi w II rzędzie",                             "group": "Komfort i wygoda", "ver": "Homura / Pkt Cmf" },
+    { "id": "electric_col",       "label": "Elektryczna regulacja kolumny kierownicy",                      "group": "Komfort i wygoda", "ver": "Homura" },
+    { "id": "ambient",            "label": "Oświetlenie ambientowe",                                        "group": "Komfort i wygoda", "ver": "Homura" },
+    { "id": "sys_person",         "label": "System personalizacji pozycji za kierownicą",                   "group": "Komfort i wygoda", "ver": "Homura" },
+    { "id": "wsiadanie",          "label": "System ułatwiający wsiadanie i wysiadanie kierowcy",             "group": "Komfort i wygoda", "ver": "Takumi" },
+    { "id": "chrome_strips",      "label": "Listwy zewnętrzne chromowane",                                  "group": "Komfort i wygoda", "ver": "Takumi" },
+    { "id": "cam360",             "label": "Kamera 360º (z funkcją See-Through View)",                      "group": "Komfort i wygoda", "ver": "Plus / Pkt C&S" },
+    { "id": "bose",               "label": "Przestrzenny system nagłośnieniowy Bose® (12 głośników)",       "group": "Komfort i wygoda", "ver": "Plus / Pkt C&S" },
+    { "id": "power_trunk",        "label": "Elektrycznie otwierana klapa bagażnika (bezdotykowa)",          "group": "Komfort i wygoda", "ver": "Plus / Pkt C&S" },
+    { "id": "wireless",           "label": "Ładowarka indukcyjna",                                          "group": "Komfort i wygoda", "ver": "Plus / Pkt C&S" },
+    { "id": "przyciemniane",      "label": "Przyciemniane tylne szyby",                                     "group": "Komfort i wygoda", "ver": "Plus / Pkt C&S" },
+    { "id": "ambient_light",      "label": "Moduł oświetlenia dla I & II rzędu siedzeń",                   "group": "Komfort i wygoda", "ver": "Plus / Pkt C&S" },
+    { "id": "gniazdo1500",        "label": "Gniazdo 150 W oraz 1500 W (tylko PHEV)",                       "group": "Komfort i wygoda", "ver": "Plus / Pkt C&S" },
+    { "id": "panorama",           "label": "Dach panoramiczny",                                             "group": "Komfort i wygoda", "ver": "Plus / Pkt Dach" },
+    { "id": "painted_bumpers",    "label": "Lakierowane zderzaki i nadkola",                                "group": "Wygląd zewnętrzny", "ver": "Homura" },
+    { "id": "kodo_light",         "label": "Oświetlenie KODO (przednie i tylne)",                           "group": "Wygląd zewnętrzny", "ver": "Excl." },
+    { "id": "eco_door_panels",    "label": "Boczki drzwi obszyte ekologiczną skórą",                       "group": "Elementy wnętrza", "ver": "Excl." },
+    { "id": "floor_light_1",      "label": "Oświetlenie podłogi w I rzędzie",                              "group": "Elementy wnętrza", "ver": "Excl." },
+    { "id": "lit_glovebox",       "label": "Podświetlany schowek",                                          "group": "Elementy wnętrza", "ver": "Excl." }
+  ],
+  "featureGroups": [
+    { "label": "Bezpieczeństwo i wspomaganie jazdy", "featureIds": ["matrix_led","mrcc","cts","dea","scbs_r","trailer","auto_mirror","fcta","hbc","park_sensors_front","trailer_cam"] },
+    { "label": "Komfort i wygoda", "featureIds": ["hud","smart_keyless","seat8dir","rear_vents","heated_wheel","heated_seats","wiper_heat","vent_seats","rear_heat","elec_seats","face_recog","mirror_mem","floor_light_2","electric_col","ambient","sys_person","wsiadanie","chrome_strips","cam360","bose","power_trunk","wireless","przyciemniane","ambient_light","gniazdo1500","panorama"] },
+    { "label": "Wygląd zewnętrzny", "featureIds": ["painted_bumpers","kodo_light"] },
+    { "label": "Elementy wnętrza", "featureIds": ["eco_door_panels","floor_light_1","lit_glovebox"] }
+  ],
+  "colors": [
+    { "id": "arctic",    "name": "Arctic White",      "price": 0,    "metallic": false, "hex": "#E8E6E0", "borderHex": "#bbb", "gradient": "radial-gradient(circle at 35% 30%, #FFFFFF 0%, #D8D6D0 55%, #B8B6B0 100%)" },
+    { "id": "polymetal", "name": "Polymetal Grey",    "price": 3900, "metallic": true,  "hex": "#6E7172", "gradient": "radial-gradient(ellipse at 30% 25%, #A8AAAB 0%, #6E7172 40%, #4A4D4E 75%, #383B3C 100%)", "shine": "rgba(200,205,207,0.55)" },
+    { "id": "platinum",  "name": "Platinum Quartz",   "price": 3900, "metallic": true,  "hex": "#C0B8A8", "gradient": "radial-gradient(ellipse at 30% 25%, #DDD5C5 0%, #C0B8A8 40%, #A09080 70%, #887868 100%)", "shine": "rgba(240,235,220,0.6)" },
+    { "id": "zircon",    "name": "Zircon Sand",       "price": 3900, "metallic": true,  "hex": "#A89070", "gradient": "radial-gradient(ellipse at 30% 25%, #C8B898 0%, #A89070 40%, #887050 70%, #705840 100%)", "shine": "rgba(220,205,175,0.55)" },
+    { "id": "jetblack",  "name": "Jet Black",         "price": 3900, "metallic": false, "hex": "#111111", "gradient": "radial-gradient(circle at 30% 25%, #3A3A3A 0%, #111111 50%, #050505 100%)", "shine": "rgba(255,255,255,0.18)" },
+    { "id": "deepblue",  "name": "Deep Crystal Blue", "price": 3900, "metallic": true,  "hex": "#163560", "gradient": "radial-gradient(ellipse at 30% 25%, #2A5080 0%, #163560 40%, #0D2245 75%, #081530 100%)", "shine": "rgba(80,150,230,0.5)" },
+    { "id": "rhodium",   "name": "Rhodium White",     "price": 4900, "metallic": true,  "hex": "#D8D5CE", "gradient": "radial-gradient(ellipse at 30% 25%, #EFEFEB 0%, #D8D5CE 40%, #B8B5AE 75%, #A0A09A 100%)", "shine": "rgba(255,255,255,0.65)" },
+    { "id": "machine",   "name": "Machine Gray",      "price": 4900, "metallic": true,  "hex": "#484848", "gradient": "radial-gradient(ellipse at 30% 25%, #6E6E6E 0%, #484848 40%, #303030 75%, #202020 100%)", "shine": "rgba(180,180,180,0.45)" },
+    { "id": "soulred",   "name": "Soul Red Crystal",  "price": 5900, "metallic": true,  "hex": "#8B1A1A", "gradient": "radial-gradient(ellipse at 30% 25%, #C83030 0%, #8B1A1A 40%, #5C0D0D 75%, #400808 100%)", "shine": "rgba(255,120,100,0.5)" }
+  ]
+}

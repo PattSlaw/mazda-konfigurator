@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mazda CX-60 2026 — Konfigurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #2A6FDB;
+  --accent-bg: rgba(42,111,219,0.1);
+  --accent-dark: #1A50A8;
+  --blue: #4A8FC4;
+  --blue-bg: rgba(74,143,196,0.1);
+  --blue-dark: #2A6090;
+  --amber: #C07820;
+  --amber-bg: rgba(192,120,32,0.1);
+  --bg: #EEF1F5;
+  --surface: #F6F8FB;
+  --surface-2: #E8ECF2;
+  --border: rgba(10,30,60,0.08);
+  --border-md: rgba(10,30,60,0.13);
+  --border-strong: rgba(10,30,60,0.2);
+  --text: #0A1828;
+  --text-2: #4A5668;
+  --text-3: #8A96A8;
+  --r: 10px;
+  --r-sm: 7px;
+  --font: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'Montserrat', sans-serif;
+  --green: #2A6FDB;
+  --green-bg: rgba(42,111,219,0.1);
+  --green-dark: #1A50A8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* HEADER */
+.hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;gap:14px;backdrop-filter:blur(8px)}
+.hdr-logo{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.hdr-logo span{color:var(--text)}
+.hdr-sep{width:1px;height:28px;background:var(--border-md)}
+.hdr-title{font-size:14px;font-weight:600}
+.hdr-sub{font-size:11px;color:var(--text-2);margin-top:1px}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:1fr 340px;align-items:start}
+.left{padding:24px;background:var(--bg);padding-bottom:80px}
+.right{background:var(--surface);border-left:1px solid var(--border);padding:20px;position:sticky;top:0;height:100vh;overflow-y:auto}
+
+/* MOBILE BOTTOM SHEET */
+.mob-sheet{display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:var(--surface);border-top:1px solid var(--border-md);
+  border-radius:16px 16px 0 0;
+  box-shadow:0 -8px 32px rgba(0,0,0,0.15);
+  transition:transform .3s cubic-bezier(.32,.72,0,1)}
+.mob-sheet-handle{display:flex;justify-content:center;padding:10px 0 4px;cursor:pointer}
+.mob-sheet-handle::before{content:'';width:36px;height:4px;border-radius:2px;background:var(--border-strong)}
+.mob-collapsed{transform:translateY(0)}
+.mob-expanded{transform:translateY(0)}
+/* Summary row — always visible */
+.mob-summary{display:flex;align-items:center;gap:12px;padding:8px 20px 14px;cursor:pointer}
+.mob-sum-left{flex:1;min-width:0}
+.mob-sum-ver{font-size:15px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mob-sum-sub{font-size:11px;color:var(--text-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mob-sum-price{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent);white-space:nowrap;flex-shrink:0;letter-spacing:-.02em}
+.mob-sum-empty{font-size:13px;color:var(--text-3);font-style:italic}
+.mob-chevron{flex-shrink:0;width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--text-3);transition:transform .3s;font-size:14px}
+.mob-sheet.mob-expanded .mob-chevron{transform:rotate(180deg)}
+/* Expanded detail panel */
+.mob-detail{overflow:hidden;max-height:0;transition:max-height .3s cubic-bezier(.32,.72,0,1);padding:0 20px}
+.mob-sheet.mob-expanded .mob-detail{max-height:60vh;overflow-y:auto;padding:0 20px 24px}
+.mob-detail-inner{border-top:1px solid var(--border);padding-top:14px}
+.mob-detail-card{background:var(--surface-2);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:10px}
+.mob-detail-badge{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-bg);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.mob-detail-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px}
+.mob-prow{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:12px;color:var(--text-2);border-bottom:1px solid var(--border)}
+.mob-prow:last-child{border:none}
+.mob-prow-val{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--text)}
+.mob-ptotal{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:10px 12px;background:var(--accent);border-radius:var(--r-sm)}
+.mob-ptotal-label{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.mob-ptotal-val{font-family:var(--font-mono);font-size:18px;font-weight:700;color:#fff}
+/* Overlay when expanded */
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:99}
+.mob-overlay.show{display:block}
+
+@media(max-width:700px){
+  .layout{grid-template-columns:1fr}
+  .right{display:none}
+  .mob-sheet{display:block}
+  .left{padding:16px;padding-bottom:130px}
+  .engine-grid{grid-template-columns:1fr}
+  .uph-grid{grid-template-columns:1fr}
+  .hdr-sub{display:none}
+}
+
+/* STEP */
+.step{margin-bottom:20px}
+.step-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--border-md);color:var(--text-2);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-num.active{background:var(--green);color:#fff}
+.step-num.done{background:var(--green-bg);color:var(--green-dark)}
+.step-label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.step-label.active{color:var(--text)}
+.step-body{padding-left:34px}
+.step-locked{padding-left:34px;font-size:12px;color:var(--text-3);font-style:italic}
+
+/* ENGINE CARDS */
+.engine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eng{padding:12px 14px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);cursor:pointer;background:var(--surface-2);transition:all .15s}
+.eng:hover{border-color:var(--green)}
+.eng.sel{border-color:var(--green);background:var(--green-bg)}
+.eng .e-kw{font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.02em}
+.eng.sel .e-kw{color:var(--green-dark)}
+.eng .e-name{font-size:11px;color:var(--text-2);margin-top:2px}
+.eng .e-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-top:6px}
+.tag-d{background:var(--blue-bg);color:var(--blue-dark)}
+.tag-p{background:var(--green-bg);color:var(--green-dark)}
+
+/* UPHOLSTERY PICK */
+.uph-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.uph{padding:11px 14px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);cursor:pointer;background:var(--surface-2);transition:all .15s;display:flex;align-items:center;gap:10px}
+.uph:hover{border-color:var(--green)}
+.uph.sel{border-color:var(--green);background:var(--green-bg)}
+.uph.dis{opacity:.3;cursor:not-allowed;pointer-events:none}
+.uph .uph-swatch{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border-md);flex-shrink:0}
+.uph .uph-name{font-size:12px;font-weight:500;color:var(--text)}
+.uph.sel .uph-name{color:var(--green-dark)}
+.uph .uph-note{font-size:10px;color:var(--text-2)}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1.5px solid var(--border-strong);border-radius:999px;font-size:12px;cursor:pointer;background:var(--surface-2);color:var(--text-2);transition:all .15s;user-select:none}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip .dot{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;transition:all .15s}
+
+/* WYBRANY przeze mnie — wypełniony akcentem */
+.chip.sel{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:600}
+.chip.sel .dot{background:#fff;border-color:rgba(255,255,255,.6)}
+.chip.sel .ver{background:rgba(255,255,255,.2);color:rgba(255,255,255,.8)}
+
+/* NATYWNE w wersji — subtelne zielonkawe tło */
+.chip.native{border-color:#1A7A5E;background:rgba(26,122,94,0.1);color:#1A7A5E}
+.chip.native .dot{background:#1A7A5E;border-color:#1A7A5E}
+.chip.native::after{content:'✓ w wersji';font-size:10px;font-weight:600;margin-left:2px}
+.chip.native .ver{background:rgba(26,122,94,0.12);color:#1A7A5E}
+
+/* W PAKIECIE — fioletowy odcień, wyraźnie inny */
+.chip.incl{border-color:#6B4FBF;background:#6B4FBF;color:#fff;font-style:normal}
+.chip.incl .dot{background:#fff;border-color:rgba(255,255,255,.6)}
+.chip.incl::after{content:'pkt';font-size:10px;font-weight:600;margin-left:2px}
+.chip.incl .ver{background:rgba(255,255,255,.2);color:rgba(255,255,255,.85)}
+
+.chip.dis{opacity:.25;cursor:not-allowed;pointer-events:none}
+.chip .ver{font-size:10px;padding:1px 5px;border-radius:4px;background:rgba(128,128,128,.1);color:var(--text-3);margin-left:1px}
+
+/* GROUP LABEL */
+.grp-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin:14px 0 7px}
+
+/* DIVIDER */
+.div{border:none;border-top:1px solid var(--border);margin:18px 0}
+
+/* COLOR PICK */
+.color-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.csw{width:44px;height:44px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .18s;position:relative;flex-shrink:0}
+.csw.sel{border-color:var(--green);transform:scale(1.12);box-shadow:0 0 0 3px var(--green-bg)}
+.csw .csw-inner{width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden}
+.csw .csw-shine{position:absolute;top:-30%;left:-20%;width:70%;height:70%;border-radius:50%;opacity:0;pointer-events:none}
+.csw.metallic .csw-shine{opacity:1}
+.color-info{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--surface-2);border:1px solid var(--border-md);border-radius:var(--r-sm);font-size:12px;color:var(--text-2)}
+.color-info .csw-sm{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-md);flex-shrink:0;position:relative;overflow:hidden}
+.color-info .csw-sm .sm-shine{position:absolute;top:-30%;left:-20%;width:70%;height:70%;border-radius:50%;opacity:0;pointer-events:none}
+.color-info .csw-sm.metallic .sm-shine{opacity:1}
+.color-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+
+/* RIGHT PANEL */
+.panel-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px}
+.rec-card{border:1.5px solid var(--green);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;background:var(--green-bg)}
+.rec-card .price-breakdown{border-top-color:rgba(255,255,255,0.07)}
+.rec-badge{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green-dark);background:rgba(29,158,117,.15);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.up-card{border:1.5px solid var(--border-md);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;background:var(--surface-2)}
+.up-badge{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);background:var(--amber-bg);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.card-name{font-size:16px;font-weight:700;color:var(--text)}
+.rec-card .card-name{color:var(--green-dark)}
+.card-pkgs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.pkg-tag{font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(29,158,117,.12);color:var(--green-dark)}
+.card-price{font-size:13px;color:var(--text-2);margin-top:4px}
+.card-price strong{font-size:19px;font-weight:700;color:var(--text)}
+.rec-card .card-price strong{color:var(--green-dark)}
+.price-diff{display:inline-block;font-size:12px;font-weight:700;margin-left:6px}
+.card-gains{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.gains-label{font-size:11px;color:var(--text-2);margin-bottom:5px}
+.gain-item{font-size:12px;color:var(--text-2);line-height:1.7}
+.gain-item::before{content:"+ ";color:var(--amber);font-weight:700}
+.empty{text-align:center;padding:32px 16px;color:var(--text-3)}
+.empty .ico{font-size:28px;margin-bottom:10px}
+.empty p{font-size:12px;line-height:1.6}
+.warn{background:var(--amber-bg);border:1px solid rgba(239,159,39,.3);border-radius:var(--r-sm);padding:9px 12px;font-size:12px;color:var(--amber);margin-bottom:10px;line-height:1.5}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:13px;color:var(--text-2);border-bottom:1px solid var(--border)}
+.price-row:last-child{border-bottom:none}
+.price-row .pr-label{flex:1}
+.price-row .pr-val{font-family:var(--font-mono);font-size:12px;color:var(--text);white-space:nowrap;margin-left:12px;letter-spacing:-.02em}
+.price-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding:10px 12px;background:var(--text);border-radius:var(--r-sm)}
+.price-total .pt-label{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.price-total .pt-val{font-family:var(--font-mono);font-size:18px;font-weight:700;color:#fff;letter-spacing:-.03em}
+.rec-card .price-total{background:var(--green-dark)}
+.price-breakdown{margin-top:12px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+.price-total{background:var(--text);border-radius:var(--r-sm)}
+.rec-card .price-total{background:var(--accent)}
+.rec-card .price-total .pt-val{color:#fff}
+.rec-card .price-total .pt-label{color:rgba(255,255,255,0.65)}
+.price-total .pt-val{color:#fff}
+.price-total .pt-label{color:rgba(255,255,255,0.55)}
+
+.reset-btn{width:100%;margin-top:14px;padding:9px;border:1.5px solid var(--border-md);border-radius:var(--r-sm);background:none;font-size:12px;color:var(--text-2);cursor:pointer;transition:all .15s}
+.reset-btn:hover{border-color:#E24B4A;color:#E24B4A}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-logo">Mazda · <span>CX-60 2026</span></div>
+  <div class="hdr-sep"></div>
+  <div>
+    <div class="hdr-title">Konfigurator wersji wyposażenia</div>
+    <div class="hdr-sub">Wybierz krok po kroku — otrzymasz rekomendację wersji i upsell</div>
+  </div>
+</div>
+
+<div class="layout">
+<div class="left">
+
+<!-- KROK 1: SILNIK -->
+<div class="step">
+  <div class="step-head">
+    <div class="step-num active" id="sn1">1</div>
+    <div class="step-label active">Silnik i napęd</div>
+  </div>
+  <div class="step-body">
+    <div class="engine-grid">
+      <div class="eng" data-eng="d200" onclick="pickEngine(this)">
+        <div class="e-kw">200 KM</div>
+        <div class="e-name">3.3 diesel · RWD</div>
+        <div class="e-tag tag-d">Diesel · MHD · tylny</div>
+      </div>
+      <div class="eng" data-eng="d254" onclick="pickEngine(this)">
+        <div class="e-kw">254 KM</div>
+        <div class="e-name">3.3 diesel · AWD</div>
+        <div class="e-tag tag-d">Diesel · MHD · 4×4</div>
+      </div>
+      <div class="eng" data-eng="phev" onclick="pickEngine(this)">
+        <div class="e-kw">327 KM</div>
+        <div class="e-name">2.5 PHEV · AWD</div>
+        <div class="e-tag tag-p">PHEV · 63km EV · 4×4</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KROK 2: TAPICERKA -->
+<div class="step" id="step2">
+  <div class="step-head">
+    <div class="step-num" id="sn2">2</div>
+    <div class="step-label" id="sl2">Tapicerka <span style="font-weight:400;opacity:.5;font-size:10px;text-transform:none;letter-spacing:0">(opcjonalnie)</span></div>
+  </div>
+  <div id="step2-body">
+    <div class="step-locked">Najpierw wybierz silnik.</div>
+  </div>
+</div>
+
+<!-- KROK 3: KOLOR -->
+<div class="step" id="step3">
+  <div class="step-head">
+    <div class="step-num" id="sn3">3</div>
+    <div class="step-label" id="sl3">Kolor nadwozia</div>
+  </div>
+  <div id="step3-body">
+    <div class="step-locked">Najpierw wybierz silnik.</div>
+  </div>
+</div>
+
+<!-- KROK 4: CECHY -->
+<div class="step" id="step4">
+  <div class="step-head">
+    <div class="step-num" id="sn4">4</div>
+    <div class="step-label" id="sl4">Wyposażenie dodatkowe</div>
+  </div>
+  <div id="step4-body">
+    <div class="step-locked">Najpierw wybierz silnik.</div>
+  </div>
+</div>
+
+</div><!-- /left -->
+
+<!-- RIGHT: wynik -->
+<div class="right">
+  <div class="panel-label">Rekomendacja</div>
+  <div id="result">
+    <div class="empty"><div class="ico">🚗</div><p>Wybierz silnik, następnie zaznacz interesujące cechy — tapicerka jest opcjonalna.</p></div>
+  </div>
+  <button class="reset-btn" onclick="resetAll()">↺ Zacznij od nowa</button>
+</div>
+</div>
+
+<!-- MOBILE OVERLAY -->
+<div class="mob-overlay" id="mob-overlay" onclick="collapseSheet()"></div>
+
+<!-- MOBILE BOTTOM SHEET -->
+<div class="mob-sheet mob-collapsed" id="mob-sheet">
+  <div class="mob-sheet-handle" onclick="toggleSheet()"></div>
+  <div class="mob-summary" onclick="toggleSheet()">
+    <div class="mob-sum-left">
+      <div class="mob-sum-ver" id="mb-ver">—</div>
+      <div class="mob-sum-sub" id="mb-sub">Wybierz silnik aby zobaczyć rekomendację</div>
+    </div>
+    <div class="mob-sum-price" id="mb-price" style="color:var(--text-3);font-size:14px">—</div>
+    <div class="mob-chevron" id="mb-chev">▲</div>
+  </div>
+  <div class="mob-detail" id="mb-detail">
+    <div class="mob-detail-inner" id="mb-detail-inner"></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+
+const PRICES = {
+  d200:  { prime:226700, exclusive:236700, homura:264700,  takumi:271700,  homura_plus:null,   takumi_plus:null   },
+  d254:  { prime:null,   exclusive:256700, homura:284700,  takumi:291700,  homura_plus:301700, takumi_plus:308700 },
+  phev:  { prime:243700, exclusive:253700, homura:281700,  takumi:288700,  homura_plus:298700, takumi_plus:305700 },
+};
+
+const VER_NAMES = { prime:'Prime-Line', exclusive:'Exclusive-Line', homura:'Homura', takumi:'Takumi', homura_plus:'Homura Plus', takumi_plus:'Takumi Plus' };
+const ALL_VERS  = ['prime','exclusive','homura','takumi','homura_plus','takumi_plus'];
+
+// Lines: sport = Homura track, lux = Takumi track
+// null upholstery = any (Prime/Exclusive — chosen via package only)
+const LINE_VERSIONS = {
+  any:   ['prime','exclusive'],
+  sport: ['prime','exclusive','homura','homura_plus'],
+  lux:   ['prime','exclusive','takumi','takumi_plus'],
+};
+
+// Features natively included in each version (no package needed)
+const NATIVE = {
+  prime:       ['spryskiwacze'],
+  exclusive:   ['hbc','fcta','smart_keyless','hud','heated_wheel','heated_seats','kodo_light','park_sensors_front','trailer_cam','wiper_heat','rear_vents','seat8dir','eco_door_panels','floor_light_1','lit_glovebox'],
+  homura:      ['hbc','fcta','smart_keyless','hud','heated_wheel','heated_seats','kodo_light','park_sensors_front','trailer_cam','wiper_heat','rear_vents','seat8dir','eco_door_panels','floor_light_1','lit_glovebox',
+                 'matrix_led','mrcc','cts','dea','scbs_r','trailer','auto_mirror',
+                 'vent_seats','rear_heat','elec_seats','face_recog','mirror_mem',
+                 'electric_col','ambient','sys_person','painted_bumpers'],
+  takumi:      ['hbc','fcta','smart_keyless','hud','heated_wheel','heated_seats','kodo_light','park_sensors_front','trailer_cam','wiper_heat','rear_vents','seat8dir','eco_door_panels','floor_light_1','lit_glovebox',
+                 'matrix_led','mrcc','cts','dea','scbs_r','trailer','auto_mirror',
+                 'vent_seats','rear_heat','elec_seats','face_recog','mirror_mem',
+                 'electric_col','ambient','sys_person','painted_bumpers','floor_light_2',
+                 'chrome_strips','wsiadanie'],
+  homura_plus: ['hbc','fcta','smart_keyless','hud','heated_wheel','heated_seats','kodo_light',
+                 'matrix_led','mrcc','cts','dea','scbs_r','trailer','auto_mirror',
+                 'vent_seats','rear_heat','elec_seats','face_recog','mirror_mem',
+                 'electric_col','ambient','sys_person','painted_bumpers','floor_light_2',
+                 'cam360','przyciemniane','ambient_light','power_trunk','gniazdo1500','wireless','bose',
+                 'wsiadanie','panorama'],
+  takumi_plus: ['hbc','fcta','smart_keyless','hud','heated_wheel','heated_seats','kodo_light',
+                 'matrix_led','mrcc','cts','dea','scbs_r','trailer','auto_mirror',
+                 'vent_seats','rear_heat','elec_seats','face_recog','mirror_mem',
+                 'electric_col','ambient','sys_person','painted_bumpers','floor_light_2',
+                 'chrome_strips','wsiadanie',
+                 'cam360','przyciemniane','ambient_light','power_trunk','gniazdo1500','wireless','bose','panorama'],
+};
+
+// Packages: which versions can buy them, what they unlock
+const PKGS = {
+  comfort:  { cost:13500, label:'Pakiet Comfort',              in:['exclusive'],         unlocks:['vent_seats','rear_heat','elec_seats','face_recog','mirror_mem','floor_light_2'] },
+  driver:   { cost:7900,  label:'Pakiet Driver Assistance',    in:['exclusive'],         unlocks:['matrix_led','mrcc','cts','dea','scbs_r','trailer','auto_mirror'] },
+  conv:     { cost:12900, label:'Pakiet Convenience & Sound',  in:['exclusive','homura','takumi'], unlocks:['cam360','przyciemniane','ambient_light','power_trunk','gniazdo1500','wireless','bose'] },
+  panorama: { cost:5900,  label:'Dach panoramiczny',           in:['homura','takumi'],   unlocks:['panorama'] },
+};
+
+const PKG_LABEL = { comfort:'Pakiet Comfort', driver:'Pakiet Driver Assistance', conv:'Pakiet Convenience & Sound', panorama:'Dach panoramiczny' };
+
+// Upholstery options per line
+const UPH = [
+  { id:'mat',        label:'Materiałowa Premium',     note:'Prime-Line / Exclusive',     line:'any',   swatch:'#B8B2A4', swBorder:'#999', pkgNeeded:null },
+  { id:'leather',    label:'Skóra czarna',             note:'Exclusive + Pkt Comfort',    line:'any',   swatch:'#2A2A2A', swBorder:null,   pkgNeeded:'comfort' },
+  { id:'nappa_black',label:'Nappa czarna',             note:'Homura / Homura Plus',       line:'sport', swatch:'#1A1A1A', swBorder:null,   pkgNeeded:null },
+  { id:'nappa_tan',  label:'Nappa brązowa Tan',        note:'Homura / Homura Plus (0 zł)',line:'sport', swatch:'#8B6B45', swBorder:null,   pkgNeeded:null },
+  { id:'nappa_white',label:'Nappa biała',              note:'Takumi / Takumi Plus',       line:'lux',   swatch:'#EEEBE5', swBorder:'#ccc', pkgNeeded:null },
+];
+
+// Feature list for step 3 — grouped
+const FEAT_GROUPS = [
+  { label:'Bezpieczeństwo i wspomaganie jazdy', feats:[
+    { id:'matrix_led',        label:'Przednie matrycowe reflektory diodowe (LED)',                 ver:'Homura / Pkt DA' },
+    { id:'mrcc',              label:'Adaptacyjny układ utrzymywania stałej prędkości (MRCC)',       ver:'Homura / Pkt DA' },
+    { id:'cts',               label:'System wspierający poruszanie się w gęstym ruchu (CTS)',       ver:'Homura / Pkt DA' },
+    { id:'dea',               label:'System wspomagający bezpieczne zatrzymanie awaryjne (DEA)',    ver:'Homura / Pkt DA' },
+    { id:'scbs_r',            label:'System wspomagający hamowanie podczas cofania (SCBS-R)',       ver:'Homura / Pkt DA' },
+    { id:'trailer',           label:'System wspomagający jazdę z przyczepą',                       ver:'Homura / Pkt DA' },
+    { id:'auto_mirror',       label:'Lusterko wewnętrzne i zewnętrzne kierowcy samościemniające',  ver:'Homura / Pkt DA' },
+    { id:'fcta',              label:'System monitorujący ruch poprzeczny przed pojazdem (FCTA/FCTB)', ver:'Excl.' },
+    { id:'hbc',               label:'Automatyczne włączanie świateł drogowych (HBC)',               ver:'Excl.' },
+    { id:'park_sensors_front',label:'Czujniki parkowania (przód)',                                  ver:'Excl.' },
+    { id:'trailer_cam',       label:'Widok kamery ułatwiający podpięcie przyczepy',                 ver:'Excl.' },
+  ]},
+  { label:'Komfort i wygoda', feats:[
+    { id:'hud',            label:'Wyświetlacz projekcyjny head-up na przedniej szybie',            ver:'Excl.' },
+    { id:'smart_keyless',  label:'Smart Keyless',                                                  ver:'Excl.' },
+    { id:'seat8dir',       label:'Fotel kierowcy regulowany w 8 kierunkach',                       ver:'Excl.' },
+    { id:'rear_vents',     label:'Nawiewy dla II rzędu siedzeń',                                   ver:'Excl.' },
+    { id:'heated_wheel',   label:'Podgrzewana kierownica',                                         ver:'Excl.' },
+    { id:'heated_seats',   label:'Podgrzewane fotele w I rzędzie',                                 ver:'Excl.' },
+    { id:'wiper_heat',     label:'Podgrzewanie pozycji wycieraczki',                               ver:'Excl.' },
+    { id:'vent_seats',     label:'Fotele przednie wentylowane',                                    ver:'Homura / Pkt Cmf' },
+    { id:'rear_heat',      label:'Fotele w II rzędzie podgrzewane',                                ver:'Homura / Pkt Cmf' },
+    { id:'elec_seats',     label:'Elektryczna regulacja fotela kierowcy i pasażera (10-kier.)',    ver:'Homura / Pkt Cmf' },
+    { id:'face_recog',     label:'System rozpoznawania twarzy z funkcją pamięci ustawień',         ver:'Homura / Pkt Cmf' },
+    { id:'mirror_mem',     label:'Lusterka zewnętrzne z pamięcią ustawień',                        ver:'Homura / Pkt Cmf' },
+    { id:'floor_light_2',  label:'Oświetlenie podłogi w II rzędzie',                              ver:'Homura / Pkt Cmf' },
+    { id:'electric_col',   label:'Elektryczna regulacja kolumny kierownicy',                       ver:'Homura' },
+    { id:'ambient',        label:'Oświetlenie ambientowe',                                         ver:'Homura' },
+    { id:'sys_person',     label:'System personalizacji pozycji za kierownicą',                    ver:'Homura' },
+    { id:'wsiadanie',      label:'System ułatwiający wsiadanie i wysiadanie kierowcy',             ver:'Takumi' },
+    { id:'chrome_strips',  label:'Listwy zewnętrzne chromowane',                                   ver:'Takumi' },
+    { id:'cam360',         label:'Kamera 360º (z funkcją See-Through View)',                       ver:'Plus / Pkt C&S' },
+    { id:'bose',           label:'Przestrzenny system nagłośnieniowy Bose® (12 głośników)',        ver:'Plus / Pkt C&S' },
+    { id:'power_trunk',    label:'Elektrycznie otwierana klapa bagażnika (bezdotykowa)',           ver:'Plus / Pkt C&S' },
+    { id:'wireless',       label:'Ładowarka indukcyjna',                                           ver:'Plus / Pkt C&S' },
+    { id:'przyciemniane',  label:'Przyciemniane tylne szyby',                                      ver:'Plus / Pkt C&S' },
+    { id:'ambient_light',  label:'Moduł oświetlenia dla I & II rzędu siedzeń',                    ver:'Plus / Pkt C&S' },
+    { id:'gniazdo1500',    label:'Gniazdo 150 W oraz 1500 W (tylko PHEV)',                        ver:'Plus / Pkt C&S' },
+    { id:'panorama',       label:'Dach panoramiczny',                                              ver:'Plus / Pkt Dach' },
+  ]},
+  { label:'Wygląd zewnętrzny', feats:[
+    { id:'painted_bumpers',label:'Lakierowane zderzaki i nadkola',                                 ver:'Homura' },
+    { id:'kodo_light',     label:'Oświetlenie KODO (przednie i tylne)',                            ver:'Excl.' },
+  ]},
+  { label:'Elementy wnętrza', feats:[
+    { id:'eco_door_panels',label:'Boczki drzwi obszyte ekologiczną skórą',                        ver:'Excl.' },
+    { id:'floor_light_1',  label:'Oświetlenie podłogi w I rzędzie',                               ver:'Excl.' },
+    { id:'lit_glovebox',   label:'Podświetlany schowek',                                           ver:'Excl.' },
+  ]},
+];
+
+const COLORS = [
+  { id:'arctic',    name:'Arctic White',     price:0,    bg:'#E8E6E0', brd:'#bbb', metallic:false,
+    gradient:'radial-gradient(circle at 35% 30%, #FFFFFF 0%, #D8D6D0 55%, #B8B6B0 100%)' },
+  { id:'polymetal', name:'Polymetal Grey',   price:3900, metallic:true,
+    gradient:'radial-gradient(ellipse at 30% 25%, #A8AAAB 0%, #6E7172 40%, #4A4D4E 75%, #383B3C 100%)',
+    shine:'rgba(200,205,207,0.55)' },
+  { id:'platinum',  name:'Platinum Quartz',  price:3900, metallic:true,
+    gradient:'radial-gradient(ellipse at 30% 25%, #DDD5C5 0%, #C0B8A8 40%, #A09080 70%, #887868 100%)',
+    shine:'rgba(240,235,220,0.6)' },
+  { id:'zircon',    name:'Zircon Sand',      price:3900, metallic:true,
+    gradient:'radial-gradient(ellipse at 30% 25%, #C8B898 0%, #A89070 40%, #887050 70%, #705840 100%)',
+    shine:'rgba(220,205,175,0.55)' },
+  { id:'jetblack',  name:'Jet Black',        price:3900, metallic:false,
+    gradient:'radial-gradient(circle at 30% 25%, #3A3A3A 0%, #111111 50%, #050505 100%)',
+    shine:'rgba(255,255,255,0.18)' },
+  { id:'deepblue',  name:'Deep Crystal Blue',price:3900, metallic:true,
+    gradient:'radial-gradient(ellipse at 30% 25%, #2A5080 0%, #163560 40%, #0D2245 75%, #081530 100%)',
+    shine:'rgba(80,150,230,0.5)' },
+  { id:'rhodium',   name:'Rhodium White',    price:4900, metallic:true,
+    gradient:'radial-gradient(ellipse at 30% 25%, #EFEFEB 0%, #D8D5CE 40%, #B8B5AE 75%, #A0A09A 100%)',
+    shine:'rgba(255,255,255,0.65)' },
+  { id:'machine',   name:'Machine Gray',     price:4900, metallic:true,
+    gradient:'radial-gradient(ellipse at 30% 25%, #6E6E6E 0%, #484848 40%, #303030 75%, #202020 100%)',
+    shine:'rgba(180,180,180,0.45)' },
+  { id:'soulred',   name:'Soul Red Crystal', price:5900, metallic:true,
+    gradient:'radial-gradient(ellipse at 30% 25%, #C83030 0%, #8B1A1A 40%, #5C0D0D 75%, #400808 100%)',
+    shine:'rgba(255,120,100,0.5)' },
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let engine = null;      // 'd200'|'d254'|'phev'
+let uph = null;         // UPH entry
+let selFeats = new Set();
+let selColor = COLORS[0];
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function fmt(n){ return n != null ? n.toLocaleString('pl-PL') : '—'; }
+
+function versionsForUph(uphEntry) {
+  if (!uphEntry) return ALL_VERS;
+  // mat → any (prime, exclusive only — no pkg needed)
+  // leather → any + pkg comfort → prime and exclusive with pkg
+  // nappa_black / nappa_tan → sport line
+  // nappa_white → lux line
+  if (uphEntry.id === 'mat') return ['prime','exclusive'];
+  if (uphEntry.id === 'leather') return ['exclusive']; // needs comfort pkg, only available in exclusive
+  if (uphEntry.line === 'sport') return ['homura','homura_plus'];
+  if (uphEntry.line === 'lux')  return ['takumi','takumi_plus'];
+  return ALL_VERS;
+}
+
+function isNative(fid, vid) { return (NATIVE[vid]||[]).includes(fid); }
+
+function pkgUnlocking(fid, vid) {
+  for (const [pid, pkg] of Object.entries(PKGS)) {
+    if (pkg.in.includes(vid) && pkg.unlocks.includes(fid)) return pid;
+  }
+  return null;
+}
+
+// For given version + required features, return needed pkgs or null if impossible
+function pkgsFor(vid, feats) {
+  const needed = new Set();
+  // Upholstery pkg (only if upholstery selected and needs a pkg)
+  if (uph && uph.pkgNeeded && versionsForUph(uph).includes(vid)) needed.add(uph.pkgNeeded);
+  for (const fid of feats) {
+    if (isNative(fid, vid)) continue;
+    const pid = pkgUnlocking(fid, vid);
+    if (pid) needed.add(pid);
+    else return null;
+  }
+  return needed;
+}
+
+function allOptions() {
+  const feats = Array.from(selFeats);
+  const allowed = uph ? versionsForUph(uph) : ALL_VERS;
+  const opts = [];
+  for (const vid of allowed) {
+    if (engine && !PRICES[engine][vid]) continue;
+    const pkgs = pkgsFor(vid, feats);
+    if (pkgs === null) continue;
+    const pkgCost = [...pkgs].reduce((s,p) => s + PKGS[p].cost, 0);
+    const base = engine ? PRICES[engine][vid] : 0;
+    opts.push({ vid, pkgs, pkgCost, base, total: base + pkgCost });
+  }
+  return opts.sort((a,b) => a.total - b.total);
+}
+
+// ── STEP 2: render upholstery ─────────────────────────────────────────────────
+function renderStep2() {
+  const sn = document.getElementById('sn2');
+  const sl = document.getElementById('sl2');
+  sn.className = 'step-num active'; sl.className = 'step-label active';
+
+  const body = document.getElementById('step2-body');
+  body.innerHTML = `<div class="step-body">
+    <div class="uph-grid" id="uph-grid"></div>
+    <div style="margin-top:8px">
+      <div class="uph-skip${uph===null?' uph-skip-active':''}" onclick="skipUph()" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1.5px dashed var(--border-strong);border-radius:var(--r-sm);font-size:12px;cursor:pointer;color:var(--text-3);transition:all .15s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border-strong)';this.style.color='var(--text-3)'">
+        <span style="font-size:14px">↷</span> Pomiń — pokaż wszystkie wersje
+      </div>
+    </div>
+  </div>`;
+
+  const grid = document.getElementById('uph-grid');
+  UPH.forEach(u => {
+    // Disable upholstery options not reachable with selected engine
+    let disabled = false;
+    const possibleVers = versionsForUph(u);
+    if (engine) {
+      const anyAvail = possibleVers.some(v => PRICES[engine][v]);
+      if (!anyAvail) disabled = true;
+    }
+    const swStyle = `background:${u.swatch};${u.brd?'border-color:'+u.brd:''}`;
+    const el = document.createElement('div');
+    el.className = 'uph' + (disabled ? ' dis' : '');
+    el.dataset.uid = u.id;
+    el.innerHTML = `<div class="uph-swatch" style="${swStyle}"></div>
+      <div><div class="uph-name">${u.label}</div><div class="uph-note">${u.note}</div></div>`;
+    if (!disabled) el.onclick = () => pickUph(u, el);
+    grid.appendChild(el);
+  });
+}
+
+// ── STEP 3: render color ─────────────────────────────────────────────────────
+function renderStep3() {
+  const sn = document.getElementById('sn3');
+  const sl = document.getElementById('sl3');
+  sn.className = 'step-num active'; sl.className = 'step-label active';
+  const body = document.getElementById('step3-body');
+
+  function swatchHTML(c, size, idSuffix) {
+    const shine = c.metallic && c.shine
+      ? `<div style="position:absolute;top:-30%;left:-20%;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,${c.shine} 0%,transparent 70%);pointer-events:none"></div>`
+      : '';
+    const inner = `<div style="width:100%;height:100%;border-radius:50%;background:${c.gradient||c.bg};position:relative;overflow:hidden">${shine}</div>`;
+    const sel = c.id === selColor.id ? ' sel' : '';
+    const brd = c.brd ? `border-color:${c.brd};` : '';
+    return `<div class="csw${sel}" style="${brd}" title="${c.name}${c.price?' (+'+fmt(c.price)+' zł)':'  (bez dopłaty)'}"
+      data-cid="${c.id}" onclick="pickColor(this)">${inner}</div>`;
+  }
+
+  let html = `<div class="step-body"><div class="color-row">`;
+  COLORS.forEach(c => { html += swatchHTML(c, 44); });
+  html += `</div>`;
+
+  const ci = selColor;
+  const shine = ci.metallic && ci.shine
+    ? `<div style="position:absolute;top:-30%;left:-20%;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,${ci.shine} 0%,transparent 70%);pointer-events:none"></div>`
+    : '';
+  html += `<div class="color-info">
+    <div class="csw-sm" id="ci-swatch" style="background:${ci.gradient||ci.bg};${ci.brd?'border-color:'+ci.brd:''};position:relative;overflow:hidden">${shine}</div>
+    <div><strong id="ci-name">${ci.name}</strong> &nbsp;·&nbsp; <span id="ci-price">${ci.price?'+'+fmt(ci.price)+' zł':'bez dopłaty'}</span></div>
+  </div></div>`;
+  body.innerHTML = html;
+}
+
+// ── STEP 4: render features ───────────────────────────────────────────────────
+function renderStep4() {
+  const sn = document.getElementById('sn4');
+  const sl = document.getElementById('sl4');
+  sn.className = 'step-num active'; sl.className = 'step-label active';
+
+  const allowed = uph ? versionsForUph(uph) : ALL_VERS;
+  const body = document.getElementById('step4-body');
+  let html = '<div class="step-body">';
+
+  html += `<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:10px 12px;background:var(--surface-2);border-radius:var(--r-sm);border:1px solid var(--border)">
+    <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-2)">
+      <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent)"></span>
+      Twój wybór
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-2)">
+      <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1A7A5E"></span>
+      W wersji standardowo
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-2)">
+      <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#6B4FBF"></span>
+      Dostępne przez pakiet
+    </div>
+  </div>`;
+
+  FEAT_GROUPS.forEach(grp => {
+    html += `<div class="grp-label">${grp.label}</div><div class="chips">`;
+    grp.feats.forEach(f => {
+      const reachable = allowed.some(vid => {
+        if (engine && !PRICES[engine][vid]) return false;
+        return isNative(f.id, vid) || pkgUnlocking(f.id, vid) !== null;
+      });
+      if (!reachable) return;
+      html += `<div class="chip" data-fid="${f.id}" onclick="toggleFeat(this)">
+        <span class="dot"></span>${f.label}<span class="ver">${f.ver}</span>
+      </div>`;
+    });
+    html += '</div>';
+  });
+
+  html += '</div>';
+  body.innerHTML = html;
+}
+
+// ── COMPUTE & RENDER RESULT ───────────────────────────────────────────────────
+function compute() {
+  if (!engine) {
+    document.getElementById('result').innerHTML = `<div class="empty"><div class="ico">🚗</div><p>Wybierz silnik, następnie zaznacz interesujące cechy — tapicerka jest opcjonalna.</p></div>`;
+    updateMobBar(null, null, null);
+    return;
+  }
+
+  const opts = allOptions();
+  if (!opts.length) {
+    document.getElementById('result').innerHTML = `<div class="warn">Brak dostępnej konfiguracji dla wybranych opcji.</div>`;
+    updateMobBar(null, null, null);
+    return;
+  }
+
+  const best = opts[0];
+  const bestVer = VER_NAMES[best.vid];
+  const colorPrice = selColor.price;
+
+  let html = '';
+
+  // Best card
+  const hasPkgs = best.pkgs.size > 0;
+  html += `<div class="rec-card">
+    <div class="rec-badge">✓ Najtańsza opcja</div>
+    <div class="card-name">${bestVer}</div>`;
+
+  if (engine) {
+    const grandTotal = best.total + colorPrice;
+    html += `<div class="price-breakdown">
+      <div class="price-row"><span class="pr-label">Wersja bazowa</span><span class="pr-val">${fmt(best.base)} zł</span></div>`;
+    for (const pid of best.pkgs) {
+      html += `<div class="price-row"><span class="pr-label">${PKG_LABEL[pid]}</span><span class="pr-val">+${fmt(PKGS[pid].cost)} zł</span></div>`;
+    }
+    html += `<div class="price-row"><span class="pr-label">Lakier — ${selColor.name}</span><span class="pr-val">${colorPrice ? '+'+fmt(colorPrice)+' zł' : 'bez dopłaty'}</span></div>`;
+    html += `</div>
+    <div class="price-total">
+      <span class="pt-label">Cena końcowa</span>
+      <span class="pt-val">${fmt(grandTotal)} zł</span>
+    </div>`;
+  } else {
+    html += `<div style="margin-top:10px;font-size:12px;color:var(--text-3)">Wybierz silnik aby zobaczyć cenę</div>`;
+  }
+  html += `</div>`;
+
+  // Upsell: first option with 0 packages, higher version
+  const upsell = opts.find(o => o.pkgs.size === 0 && ALL_VERS.indexOf(o.vid) > ALL_VERS.indexOf(best.vid) && (!engine || o.base > 0));
+  if (upsell) {
+    const diff = engine ? upsell.total - best.total : null;
+    const diffColor = diff <= 0 ? 'var(--green-dark)' : 'var(--amber)';
+    const diffLabel = diff === 0 ? 'ta sama cena' : diff < 0 ? `−${fmt(Math.abs(diff))} zł taniej!` : `+${fmt(diff)} zł`;
+
+    // What does upsell have that best doesn't?
+    const gains = [];
+    const checkFeats = ['vent_seats','rear_heat','elec_seats','face_recog','electric_col','ambient',
+      'matrix_led','mrcc','cts','auto_mirror','cam360','bose','power_trunk','wireless','panorama',
+      'chrome_strips','wsiadanie','painted_bumpers'];
+    for (const fid of checkFeats) {
+      if (!isNative(fid, upsell.vid)) continue;
+      const bestHas = isNative(fid, best.vid) || (pkgUnlocking(fid, best.vid) && best.pkgs.has(pkgUnlocking(fid, best.vid)));
+      if (!bestHas) {
+        const feat = FEAT_GROUPS.flatMap(g=>g.feats).find(f=>f.id===fid);
+        if (feat) gains.push(feat.label.length > 45 ? feat.label.substring(0,45)+'…' : feat.label);
+      }
+    }
+
+    html += `<div class="up-card">
+      <div class="up-badge">↑ Upsell — bez pakietów</div>
+      <div class="card-name">${VER_NAMES[upsell.vid]}</div>`;
+    if (engine) {
+      const upTotal = upsell.total + colorPrice;
+      html += `<div class="price-breakdown">
+        <div class="price-row"><span class="pr-label">Wersja bazowa</span><span class="pr-val">${fmt(upsell.base)} zł</span></div>
+        <div class="price-row"><span class="pr-label">Lakier — ${selColor.name}</span><span class="pr-val">${colorPrice ? '+'+fmt(colorPrice)+' zł' : 'bez dopłaty'}</span></div>
+      </div>
+      <div class="price-total" >
+        <span class="pt-label" style="color:rgba(255,255,255,.5)">Cena końcowa</span>
+        <span class="pt-val" style="color:#fff">${fmt(upTotal)} zł</span>
+      </div>`;
+      if (diff !== null) html += `<div style="margin-top:8px;font-size:12px;font-weight:600;color:${diffColor};text-align:right">${diffLabel} vs opcja niżej</div>`;
+    }
+    if (gains.length) {
+      html += `<div class="card-gains"><div class="gains-label">Co klient zyskuje bez dopłat za pakiety:</div>`;
+      gains.slice(0,5).forEach(g => html += `<div class="gain-item">${g}</div>`);
+      html += `</div>`;
+    }
+    html += `</div>`;
+  }
+
+  document.getElementById('result').innerHTML = html;
+  updateMobBar(engine ? best : null, engine ? best.pkgs : null, engine ? best.total + colorPrice : null);
+
+  // Highlight chips
+  highlightChips(best.vid, best.pkgs);
+}
+
+function highlightChips(vid, pkgs) {
+  const allowed = uph ? versionsForUph(uph) : ALL_VERS;
+  // Packages available (not just needed) in this version — for showing 'incl'
+  const availPkgs = new Set(Object.entries(PKGS).filter(([,p])=>p.in.includes(vid)).map(([id])=>id));
+  const activePkgs = new Set([...pkgs, ...availPkgs]);
+
+  document.querySelectorAll('.chip[data-fid]').forEach(chip => {
+    const fid = chip.dataset.fid;
+    chip.classList.remove('sel','native','incl','dis');
+    if (selFeats.has(fid)) { chip.classList.add('sel'); return; }
+    const native = isNative(fid, vid);
+    const pid = pkgUnlocking(fid, vid);
+    const viaPkg = !native && pid && pkgs.has(pid);
+    const viaPkgAvail = !native && pid && activePkgs.has(pid);
+    if (native) chip.classList.add('native');
+    else if (viaPkg) chip.classList.add('incl');
+    // else: not in this version — leave neutral (not disabled, it's just not highlighted)
+  });
+}
+
+// ── MOBILE SHEET ─────────────────────────────────────────────────────────────
+let sheetExpanded = false;
+
+function toggleSheet() {
+  sheetExpanded ? collapseSheet() : expandSheet();
+}
+function expandSheet() {
+  sheetExpanded = true;
+  document.getElementById('mob-sheet').classList.replace('mob-collapsed','mob-expanded');
+  document.getElementById('mob-overlay').classList.add('show');
+}
+function collapseSheet() {
+  sheetExpanded = false;
+  document.getElementById('mob-sheet').classList.replace('mob-expanded','mob-collapsed');
+  document.getElementById('mob-overlay').classList.remove('show');
+}
+
+function updateMobBar(best, pkgs, total) {
+  const elVer  = document.getElementById('mb-ver');
+  const elSub  = document.getElementById('mb-sub');
+  const elPrc  = document.getElementById('mb-price');
+  const elDet  = document.getElementById('mb-detail-inner');
+
+  if (!best || total === null) {
+    elVer.textContent = '—';
+    elSub.textContent = engine ? 'Zaznacz cechy aby zobaczyć rekomendację' : 'Wybierz silnik aby zobaczyć rekomendację';
+    elPrc.textContent = '—';
+    elPrc.style.color = 'var(--text-3)';
+    elPrc.style.fontSize = '14px';
+    elDet.innerHTML = '';
+    return;
+  }
+
+  elVer.textContent = VER_NAMES[best.vid];
+  elPrc.style.color = 'var(--accent)';
+  elPrc.style.fontSize = '22px';
+  elPrc.textContent = fmt(total) + ' zł';
+
+  const pkgArr = pkgs ? [...pkgs] : [];
+  elSub.textContent = pkgArr.length
+    ? pkgArr.map(p => PKG_LABEL[p]).join(' + ')
+    : 'Bez pakietów dodatkowych';
+
+  // Build detail breakdown
+  let html = `<div class="mob-detail-card">
+    <div class="mob-detail-badge">✓ Najtańsza opcja</div>
+    <div class="mob-detail-name">${VER_NAMES[best.vid]}</div>
+    <div class="mob-prow"><span>Wersja bazowa</span><span class="mob-prow-val">${fmt(best.base)} zł</span></div>`;
+  for (const pid of pkgArr) {
+    html += `<div class="mob-prow"><span>${PKG_LABEL[pid]}</span><span class="mob-prow-val">+${fmt(PKGS[pid].cost)} zł</span></div>`;
+  }
+  html += `<div class="mob-prow"><span>Lakier — ${selColor.name}</span><span class="mob-prow-val">${selColor.price ? '+'+fmt(selColor.price)+' zł' : 'bez dopłaty'}</span></div>`;
+  html += `<div class="mob-ptotal"><span class="mob-ptotal-label">Cena końcowa</span><span class="mob-ptotal-val">${fmt(total)} zł</span></div>`;
+  html += '</div>';
+  elDet.innerHTML = html;
+}
+
+// ── PICKERS ───────────────────────────────────────────────────────────────────
+function pickEngine(el) {
+  document.querySelectorAll('.eng').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  engine = el.dataset.eng;
+  document.getElementById('sn1').className = 'step-num done';
+  // Reset downstream selections but keep uph if already set
+  uph = null; selFeats.clear();
+  document.querySelectorAll('.uph').forEach(e=>e.classList.remove('sel'));
+  renderStep2();
+  // Unlock color (step3) and features (step4) immediately after engine pick
+  renderStep3();
+  renderStep4();
+  compute();
+}
+
+function pickUph(u, el) {
+  document.querySelectorAll('.uph').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  uph = u;
+  selFeats.clear();
+  document.getElementById('sn2').className = 'step-num done';
+  // Re-render features step so it filters to correct line
+  renderStep4();
+  compute();
+}
+
+function skipUph() {
+  document.querySelectorAll('.uph').forEach(e=>e.classList.remove('sel'));
+  uph = null;
+  selFeats.clear();
+  document.getElementById('sn2').className = 'step-num active';
+  renderStep4(); // show all features
+  compute();
+}
+
+function toggleFeat(el) {
+  const fid = el.dataset.fid;
+  if (el.classList.contains('sel')) { el.classList.remove('sel'); selFeats.delete(fid); }
+  else { el.classList.add('sel'); selFeats.add(fid); }
+  compute();
+}
+
+function pickColor(el) {
+  const wasFirst = selColor === COLORS[0] && !document.getElementById('step4-body').querySelector('.chip');
+  document.querySelectorAll('.csw').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  selColor = COLORS.find(c=>c.id===el.dataset.cid);
+  // Update info box
+  const ci = selColor;
+  const shine = ci.metallic && ci.shine
+    ? `<div style="position:absolute;top:-30%;left:-20%;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,${ci.shine} 0%,transparent 70%);pointer-events:none"></div>`
+    : '';
+  const sm = document.getElementById('ci-swatch');
+  if (sm) {
+    sm.style.background = ci.gradient || ci.bg;
+    if (ci.brd) sm.style.borderColor = ci.brd;
+    sm.innerHTML = shine;
+  }
+  const nm = document.getElementById('ci-name');
+  const pr = document.getElementById('ci-price');
+  if (nm) nm.textContent = ci.name;
+  if (pr) pr.textContent = ci.price ? '+'+fmt(ci.price)+' zł' : 'bez dopłaty';
+  document.getElementById('sn3').className = 'step-num done';
+  compute();
+}
+
+function resetAll() {
+  engine = null; uph = null; selFeats.clear(); selColor = COLORS[0];
+  document.querySelectorAll('.eng,.uph').forEach(e=>e.classList.remove('sel'));
+  ['sn1','sn2','sn3','sn4'].forEach(id=>{ document.getElementById(id).className='step-num'; });
+  document.getElementById('sn1').className = 'step-num active';
+  ['sl2','sl3','sl4'].forEach(id=>document.getElementById(id).className='step-label');
+  document.getElementById('step2-body').innerHTML = '<div class="step-locked">Najpierw wybierz silnik.</div>';
+  document.getElementById('step3-body').innerHTML = '<div class="step-locked">Najpierw wybierz tapicerkę.</div>';
+  document.getElementById('step4-body').innerHTML = '<div class="step-locked">Najpierw wybierz kolor.</div>';
+  document.getElementById('result').innerHTML = `<div class="empty"><div class="ico">🚗</div><p>Wybierz silnik, następnie zaznacz interesujące cechy — tapicerka jest opcjonalna.</p></div>`;
+}
+</script>
+</body>
+</html>
