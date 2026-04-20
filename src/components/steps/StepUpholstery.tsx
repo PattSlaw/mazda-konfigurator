@@ -1,5 +1,5 @@
 import type { Upholstery } from '../../types/model'
-import UpholsteryCard from '../ui/UpholsteryCard'
+import ChipL from '../ui/ChipL'
 
 interface Props {
   upholsteries: Upholstery[]
@@ -8,40 +8,69 @@ interface Props {
   onSelect: (id: string | null) => void
 }
 
+function SwatchThumbnail({ hex, borderHex }: { hex: string; borderHex?: string }) {
+  return (
+    <div style={{
+      width: '100%',
+      height: '80px',
+      borderRadius: '10px',
+      background: hex,
+      border: `1px solid ${borderHex ?? 'var(--border)'}`,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+    }}>
+      <div style={{
+        width: '40px',
+        height: '40px',
+        borderRadius: '50%',
+        background: `radial-gradient(circle at 35% 30%, ${hex}ee, ${hex} 60%, ${hex}88 100%)`,
+        border: `1px solid ${borderHex ?? 'var(--border-strong)'}`,
+      }} />
+    </div>
+  )
+}
+
 export default function StepUpholstery({ upholsteries, selected, uphDisabled, onSelect }: Props) {
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+      <p style={{ fontSize: '13px', color: 'var(--ink-3)', marginTop: 0, marginBottom: '16px' }}>
+        Wybierz rodzaj tapicerki wnętrza. Niektóre opcje wymagają konkretnej wersji wyposażenia.
+      </p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '12px' }}>
         {upholsteries.map(u => (
-          <UpholsteryCard
+          <ChipL
             key={u.id}
-            upholstery={u}
+            title={u.label}
+            subtitle={u.note}
             selected={selected === u.id}
             disabled={uphDisabled(u.id)}
+            thumbnail={<SwatchThumbnail hex={u.swatchHex} borderHex={u.swatchBorderHex} />}
+            badge={u.pkgNeeded ? 'Wymaga pakietu' : undefined}
             onClick={() => onSelect(selected === u.id ? null : u.id)}
           />
         ))}
       </div>
-      <div style={{ marginTop: '8px' }}>
-        <div
-          onClick={() => onSelect(null)}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '7px 12px',
-            border: '1.5px dashed var(--border-strong)',
-            borderRadius: '7px',
-            fontSize: '12px',
-            cursor: 'pointer',
-            color: selected === null ? 'var(--accent)' : 'var(--text-3)',
-            borderColor: selected === null ? 'var(--accent)' : 'var(--border-strong)',
-            transition: 'all .15s',
-          }}
-        >
-          <span style={{ fontSize: '14px' }}>↷</span> Pomiń — pokaż wszystkie wersje
-        </div>
-      </div>
+
+      <button
+        onClick={() => onSelect(null)}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '6px',
+          padding: '8px 16px',
+          border: `1.5px dashed ${selected === null ? 'var(--accent)' : 'var(--border-strong)'}`,
+          borderRadius: 'var(--r-sm)',
+          fontSize: '13px',
+          cursor: 'pointer',
+          color: selected === null ? 'var(--accent)' : 'var(--ink-3)',
+          background: selected === null ? 'var(--accent-soft)' : 'transparent',
+          fontFamily: 'inherit',
+          transition: 'all .15s',
+        }}
+      >
+        ↷ Pomiń — pokaż wszystkie wersje
+      </button>
     </div>
   )
 }
