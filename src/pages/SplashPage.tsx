@@ -21,31 +21,48 @@ export default function SplashPage() {
     }}>
       <div style={{
         background: 'var(--surface)',
-        borderRadius: '14px',
-        border: '1px solid var(--border-md)',
-        boxShadow: '0 8px 40px rgba(10,24,40,0.10)',
+        borderRadius: 'var(--r-xl)',
+        border: '1px solid var(--border)',
+        boxShadow: 'var(--shadow-lg)',
         padding: '36px 40px',
         width: '100%',
-        maxWidth: '480px',
+        maxWidth: '500px',
       }}>
         {/* Logo */}
-        <div style={{ marginBottom: '28px', textAlign: 'center' }}>
+        <div style={{ marginBottom: '32px', textAlign: 'center' }}>
+          <div style={{
+            width: '48px',
+            height: '48px',
+            borderRadius: '50%',
+            background: 'var(--ink)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            margin: '0 auto 12px',
+            fontSize: '20px',
+            fontWeight: 700,
+            color: '#fff',
+            fontFamily: "'Inter', sans-serif",
+          }}>
+            M
+          </div>
           <div style={{
             fontSize: '11px',
-            fontWeight: 700,
+            fontWeight: 600,
             letterSpacing: '.16em',
             textTransform: 'uppercase',
-            color: 'var(--text-2)',
-            marginBottom: '6px',
+            color: 'var(--ink-4)',
+            marginBottom: '8px',
+            fontFamily: "'JetBrains Mono', monospace",
           }}>
-            MAZDA
+            MAZDA · Konfigurator
           </div>
-          <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text)' }}>
-            Konfigurator wyposażenia
-          </div>
-          <div style={{ fontSize: '13px', color: 'var(--text-2)', marginTop: '6px' }}>
-            Wybierz model, który chcesz skonfigurować
-          </div>
+          <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 700, color: 'var(--ink)', letterSpacing: '-0.02em' }}>
+            Wybierz model
+          </h1>
+          <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--ink-3)' }}>
+            Skonfiguruj pojazd krok po kroku
+          </p>
         </div>
 
         {/* Model cards */}
@@ -60,46 +77,53 @@ export default function SplashPage() {
                 justifyContent: 'space-between',
                 padding: '16px 20px',
                 border: `1.5px solid ${m.stub ? 'var(--border)' : 'var(--border-strong)'}`,
-                borderRadius: '10px',
-                background: m.stub ? 'transparent' : 'var(--surface-2)',
+                borderRadius: 'var(--r-lg)',
+                background: m.stub ? 'transparent' : 'var(--surface-alt)',
                 cursor: m.stub ? 'not-allowed' : 'pointer',
                 opacity: m.stub ? 0.5 : 1,
                 transition: 'all .15s',
+                boxShadow: 'var(--shadow-xs)',
               }}
               onMouseEnter={e => {
-                if (!m.stub) (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--accent)'
+                if (!m.stub) {
+                  (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--accent)'
+                  ;(e.currentTarget as HTMLDivElement).style.boxShadow = '0 0 0 3px var(--accent-soft)'
+                }
               }}
               onMouseLeave={e => {
-                if (!m.stub) (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--border-strong)'
+                if (!m.stub) {
+                  (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--border-strong)'
+                  ;(e.currentTarget as HTMLDivElement).style.boxShadow = 'var(--shadow-xs)'
+                }
               }}
             >
               <div>
-                <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text)' }}>
+                <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ink)', letterSpacing: '-0.01em' }}>
                   {m.label}
-                  <span style={{ fontWeight: 400, fontSize: '13px', color: 'var(--text-2)', marginLeft: '8px' }}>
+                  <span style={{ fontWeight: 400, fontSize: '13px', color: 'var(--ink-3)', marginLeft: '8px' }}>
                     {m.year}
                   </span>
                 </div>
-                <div style={{ fontSize: '12px', color: 'var(--text-2)', marginTop: '2px' }}>
+                <div style={{ fontSize: '12px', color: 'var(--ink-3)', marginTop: '3px', fontFamily: "'JetBrains Mono', monospace" }}>
                   {m.desc}
                 </div>
               </div>
               {m.stub ? (
                 <span style={{
                   fontSize: '10px',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   letterSpacing: '.05em',
                   textTransform: 'uppercase',
-                  padding: '3px 8px',
-                  borderRadius: '4px',
-                  background: 'var(--surface-2)',
-                  color: 'var(--text-3)',
+                  padding: '4px 10px',
+                  borderRadius: 'var(--r-pill)',
+                  background: 'var(--surface-muted)',
+                  color: 'var(--ink-4)',
                   flexShrink: 0,
                 }}>
                   Wkrótce
                 </span>
               ) : (
-                <span style={{ fontSize: '18px', color: 'var(--accent)', flexShrink: 0 }}>→</span>
+                <span style={{ fontSize: '18px', color: 'var(--accent)', flexShrink: 0, fontWeight: 600 }}>→</span>
               )}
             </div>
           ))}
